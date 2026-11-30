@@ -144,6 +144,17 @@
       {pkgs, ...}: mkOutputs pkgs
     );
 
-    nixvimModules.default = ./modules;
+    nixvimModules = {
+      default = ./modules;
+      xtras = {
+        default = ./modules/xtras/default.nix;
+        ci = ./modules/xtras/ci.nix;
+        ldx = ./modules/xtras/ldx.nix;
+        orgmode = ./modules/xtras/orgmode.nix;
+        tw = ./modules/xtras/tw.nix;
+        yalms = ./modules/xtras/yalms.nix;
+        yarn-berry = ./modules/xtras/yarn-berry.nix;
+      };
+    };
   };
 }

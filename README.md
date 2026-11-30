@@ -150,12 +150,17 @@ Several languages are supported. You can enable them by setting the
 
 ## Extras
 
-A few extra features are also supported. You can enable them by setting the
+A few extra features are also supported. You can enable them by importing and setting the
 `nv.xtras.<lang-name>.enable` option to `true`.
 
 ```nix
 {
-  # ...
+  # First, import the desired module 
+  imports = [
+    inputs.nv.nixvimModules.xtras.orgmode;
+  ];
+
+  # Second, enable (and configure, if needed) module
   nv.xtras.orgmode.enable = true;
 }
 ```
