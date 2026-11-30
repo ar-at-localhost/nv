@@ -17,7 +17,6 @@
     ./plugins
     ./theme.nix
     ./tree-sitter.nix
-    ./xtras
   ];
 
   config = {
