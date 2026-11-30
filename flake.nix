@@ -67,25 +67,29 @@
         inputs.nixvim.lib.evalNixvim
         {
           inherit system;
-          modules = [./modules];
+          modules = [self.nixvimModules.default];
           extraSpecialArgs = {
             inherit inputs pkgs;
           };
         };
     in {
       default = base.config.build.package;
+
       langed =
         (base.extendModules {
           modules = [
             {
+              imports = [self.nixvimModules.langs.default];
               nv.langs.enableAll = true;
             }
           ];
         }).config.build.package;
+
       web =
         (base.extendModules {
           modules = [
             {
+              imports = [self.nixvimModules.langs.astro];
               nv.langs.astro.enable = true;
             }
           ];
@@ -146,6 +150,25 @@
 
     nixvimModules = {
       default = ./modules;
+
+      langs = {
+        default = ./modules/langs/default.nix;
+        astro = ./modules/langs/astro.nix;
+        cpp = ./modules/langs/cpp.nix;
+        css = ./modules/langs/css.nix;
+        docker = ./modules/langs/docker.nix;
+        dotnet = ./modules/langs/dotnet.nix;
+        javascript = ./modules/langs/javascript.nix;
+        make = ./modules/langs/make.nix;
+        mjml = ./modules/langs/mjml.nix;
+        python = ./modules/langs/python.nix;
+        rust = ./modules/langs/rust.nix;
+        sql = ./modules/langs/sql.nix;
+        svelte = ./modules/langs/svelte.nix;
+        web = ./modules/langs/web.nix;
+        xml = ./modules/langs/xml.nix;
+      };
+
       xtras = {
         default = ./modules/xtras/default.nix;
         ci = ./modules/xtras/ci.nix;

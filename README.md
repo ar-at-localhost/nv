@@ -120,13 +120,18 @@ by adding `nvw` instead of `nv` to your package set.
 
 ## Languages
 
-Several languages are supported. You can enable them by setting the
+Several languages are supported. You can enable them by importing desired module and setting the
 `nv.langs.<lang-name>.enable` option to `true`.
 
 ```nix
 {
-  # ...
-  nv.langs.xml.enable = true;
+  # First, import the desired module 
+  imports = [
+    inputs.nv.nixvimModules.langs.astro;
+  ];
+
+  # Second, enable (and configure, if needed)
+  nv.langs.astro.enable = true;
 }
 ```
 
