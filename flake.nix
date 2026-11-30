@@ -89,8 +89,8 @@
         (base.extendModules {
           modules = [
             {
-              imports = [self.nixvimModules.langs.astro];
-              nv.langs.astro.enable = true;
+              imports = [self.nixvimModules.langs.web];
+              nv.langs.web.enable = true;
             }
           ];
         }).config.build.package;
