@@ -41,6 +41,10 @@ you prefer.
 }
 ```
 
+> [!TIP]
+> `experimental` branch has the latest changes, though anything not merged into `main` stays experimental
+and subject to change.
+
 ### Apply the overlay
 
 Some features require the `nv` overlay, which is also necessary when using the provided package
