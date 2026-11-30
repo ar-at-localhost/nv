@@ -68,6 +68,7 @@ module:
 {
   imports = [
     # rest of imports
+    # Since it needs access to flake `inputs`, ensure you pass it to `xtraSpecialArgs` of your `nixvim` configuration
     inputs.nv.nixvimModules.default
   ];
 }
