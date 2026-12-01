@@ -64,7 +64,7 @@
   {
     mode = "n";
     key = "<leader>ce";
-    action = "<cmd>Trouble diagnostics toggle filter.buf=0<CR>";
+    action = "<cmd>Trouble diagnostics toggle filter.buf=0 auto_jump=false<CR>";
     options.desc = "LSP: Diagnostics (Document)";
   }
   {
