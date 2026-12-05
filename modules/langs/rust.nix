@@ -11,7 +11,25 @@
   };
 
   config = lib.mkIf config.nv.langs.rust.enable {
-    lsp.servers.rust-analyzer.enable = true;
+    plugins.conform-nvim = {
+      settings = {
+        formatters_by_ft = {
+          rust = "rustfmt";
+        };
+      };
+    };
+
+    lsp.servers.rust-analyzer = {
+      enable = true;
+
+      config = {
+        settings = {
+          check = {
+            command = "clippy";
+          };
+        };
+      };
+    };
 
     plugins.treesitter.grammarPackages = with pkgs.vimPlugins.nvim-treesitter.builtGrammars; [
       rust
