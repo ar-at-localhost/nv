@@ -24,8 +24,20 @@
 
       config = {
         settings = {
+          cargo = {
+            allFeatures = true;
+
+            buildScripts = {
+              enable = true;
+            };
+          };
+
           check = {
             command = "clippy";
+          };
+
+          procMacro = {
+            enable = true;
           };
         };
       };
