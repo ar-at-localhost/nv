@@ -1,13 +1,8 @@
 {
-  inputs,
   config,
   lib,
   ...
 }: {
-  imports = [
-    inputs.tw.nixvimModules.tw
-  ];
-
   options.nv.xtras.tw.enable = lib.mkOption {
     type = lib.types.bool;
     default = false;

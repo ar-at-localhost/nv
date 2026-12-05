@@ -6,8 +6,6 @@
 }: let
   inherit (import ./lib.nix {inherit config lib;}) web-formatters;
 in {
-  imports = [./web.nix];
-
   options.nv.langs.astro.enable = lib.mkOption {
     type = lib.types.bool;
     default = false;
@@ -15,8 +13,6 @@ in {
   };
 
   config = lib.mkIf config.nv.langs.astro.enable {
-    nv.langs.web.enable = lib.mkDefault true;
-
     lsp.servers = {
       astro = {
         enable = true;

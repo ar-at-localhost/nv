@@ -35,7 +35,6 @@
     fzf-lua.enable = false;
     friendly-snippets.enable = true;
     gitsigns.enable = true;
-    git-conflict.enable = true;
     grug-far.enable = true;
     lsp.enable = true;
     lsp-status.enable = true;
