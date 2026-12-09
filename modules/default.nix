@@ -12,13 +12,11 @@
   imports = [
     ./dap.nix
     ./keys
-    ./langs
     ./lsp.nix
     ./opts.nix
     ./plugins
     ./theme.nix
     ./tree-sitter.nix
-    ./xtras
   ];
 
   config = {

@@ -10,13 +10,14 @@ Contributions are also welcome.
 > [!NOTE]
 > This is an opinionated configuration and may not suit everyone's taste. It prioritizes a fluid
 > editing experience and a rich feature set.
+> `nv` stays free and will only use free plugins / modules.
 
 ## Quick run
 
 To run without installing (e.g., for a demo), run the following:
 
 ```nix
-NIXPKGS_ALLOW_UNFREE=1 nix run --impure git+https://github.com/ar-at-localhost/nv.git
+nix run git+https://github.com/ar-at-localhost/nv.git
 ```
 
 ## Usage / Installation
@@ -39,6 +40,10 @@ you prefer.
   };
 }
 ```
+
+> [!TIP]
+> `experimental` branch has the latest changes, though anything not merged into `main` stays experimental
+and subject to change.
 
 ### Apply the overlay
 
@@ -63,6 +68,7 @@ module:
 {
   imports = [
     # rest of imports
+    # Since it needs access to flake `inputs`, ensure you pass it to `xtraSpecialArgs` of your `nixvim` configuration
     inputs.nv.nixvimModules.default
   ];
 }
@@ -114,13 +120,18 @@ by adding `nvw` instead of `nv` to your package set.
 
 ## Languages
 
-Several languages are supported. You can enable them by setting the
+Several languages are supported. You can enable them by importing desired module and setting the
 `nv.langs.<lang-name>.enable` option to `true`.
 
 ```nix
 {
-  # ...
-  nv.langs.xml.enable = true;
+  # First, import the desired module 
+  imports = [
+    inputs.nv.nixvimModules.langs.astro;
+  ];
+
+  # Second, enable (and configure, if needed)
+  nv.langs.astro.enable = true;
 }
 ```
 
@@ -145,12 +156,17 @@ Several languages are supported. You can enable them by setting the
 
 ## Extras
 
-A few extra features are also supported. You can enable them by setting the
+A few extra features are also supported. You can enable them by importing and setting the
 `nv.xtras.<lang-name>.enable` option to `true`.
 
 ```nix
 {
-  # ...
+  # First, import the desired module 
+  imports = [
+    inputs.nv.nixvimModules.xtras.orgmode;
+  ];
+
+  # Second, enable (and configure, if needed) module
   nv.xtras.orgmode.enable = true;
 }
 ```

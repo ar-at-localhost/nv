@@ -1,0 +1,64 @@
+{
+  "pins": {
+    "ldx": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ar-at-localhost",
+        "repo": "ldx"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "bb44fca3662de74631dcb136459e6a706db0578c",
+      "url": "https://github.com/ar-at-localhost/ldx/archive/bb44fca3662de74631dcb136459e6a706db0578c.tar.gz",
+      "hash": "sha256-s690ggxkv4OLqbfBAP/0IYILBiwrv3jLPaeUBhL1K+M="
+    },
+    "nixpkgs": {
+      "type": "Channel",
+      "name": "nixpkgs-unstable",
+      "artifact": "nixexprs.tar.xz",
+      "url": "https://releases.nixos.org/nixpkgs/nixpkgs-27.05pre1133810.478c8314389e/nixexprs.tar.xz",
+      "hash": "sha256-Nk+eBvdls+yiU9jMbA5oNgWcqnMhd3heBx+e1hha4UI="
+    },
+    "orgnomics": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ar-at-localhost",
+        "repo": "orgnomics"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "615a8db2483cca2936ecf8e373af491b235ef8e2",
+      "url": "https://github.com/ar-at-localhost/orgnomics/archive/615a8db2483cca2936ecf8e373af491b235ef8e2.tar.gz",
+      "hash": "sha256-ibqQJm98kYqH64BPu2Jpq5SCGEc6ArDj3zzTpyF2s9E="
+    },
+    "tw": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ar-at-localhost",
+        "repo": "tw"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "86fa95e7fc966cb99ed3a3b6bf1f5194f86e8d15",
+      "url": "https://github.com/ar-at-localhost/tw/archive/86fa95e7fc966cb99ed3a3b6bf1f5194f86e8d15.tar.gz",
+      "hash": "sha256-tZGnAw8L8vwEJHlCFF4qHxr8ZS+NwLMgWUexnVl7M98="
+    },
+    "yalms": {
+      "type": "Git",
+      "repository": {
+        "type": "GitHub",
+        "owner": "ar-at-localhost",
+        "repo": "yalms"
+      },
+      "branch": "main",
+      "submodules": false,
+      "revision": "a6eee46811a71a75e183abdb26510f7804f5d161",
+      "url": "https://github.com/ar-at-localhost/yalms/archive/a6eee46811a71a75e183abdb26510f7804f5d161.tar.gz",
+      "hash": "sha256-M9IajRwCpElYbtZMJVYe2q+7GZDmsE4F49kBIw7Yd0c="
+    }
+  },
+  "version": 8
+}

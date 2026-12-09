@@ -1,15 +1,10 @@
 {
-  inputs,
   config,
   lib,
   ...
 }: let
   cfg = config;
 in {
-  imports = [
-    inputs.yalms.nixvimModules.yalms
-  ];
-
   options.nv.xtras.yalms.enable = lib.mkOption {
     type = lib.types.bool;
     default = false;
