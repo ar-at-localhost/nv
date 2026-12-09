@@ -19,25 +19,27 @@
       };
     };
 
-    lsp.servers.rust-analyzer = {
+    lsp.servers.rust_analyzer = {
       enable = true;
 
       config = {
         settings = {
-          cargo = {
-            allFeatures = true;
+          rust-analyzer = {
+            cargo = {
+              allFeatures = true;
 
-            buildScripts = {
+              buildScripts = {
+                enable = true;
+              };
+            };
+
+            check = {
+              command = "clippy";
+            };
+
+            procMacro = {
               enable = true;
             };
-          };
-
-          check = {
-            command = "clippy";
-          };
-
-          procMacro = {
-            enable = true;
           };
         };
       };
