@@ -4,28 +4,8 @@
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs";
 
-    ldx = {
-      url = "github:ar-at-localhost/ldx";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     nixvim = {
       url = "github:nix-community/nixvim";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    orgnomics = {
-      url = "github:ar-at-localhost/orgnomics";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    tw = {
-      url = "github:ar-at-localhost/tw";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    yalms = {
-      url = "github:ar-at-localhost/yalms";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -36,6 +16,24 @@
     ...
   } @ inputs: let
     inherit (inputs.nixpkgs) lib;
+    sources = import ./npins;
+
+    callFlake = src: inputs: let
+      flake = import "${src}/flake.nix";
+      self' =
+        outputs
+        // {
+          outPath = src;
+          inherit inputs outputs;
+        };
+      outputs = flake.outputs (inputs // {self = self';});
+    in
+      self';
+
+    ldx = callFlake sources.ldx {inherit nixpkgs;};
+    orgnomics = callFlake sources.orgnomics {inherit nixpkgs;};
+    tw = callFlake sources.tw {inherit nixpkgs;};
+    yalms = callFlake sources.yalms {inherit nixpkgs;};
 
     supportedSystems = [
       "x86_64-linux"
@@ -46,13 +44,15 @@
       lib.genAttrs supportedSystems (
         system:
           f {
-            inherit self system;
+            inherit self sources system;
+
             pkgs = import inputs.nixpkgs {
               inherit system;
               overlays = [
-                inputs.ldx.overlays.default
-                inputs.yalms.overlays.default
-                inputs.orgnomics.overlays.default
+                ldx.overlays.default
+                yalms.overlays.default
+                tw.overlays.default
+                orgnomics.overlays.default
               ];
             };
           }
@@ -67,26 +67,30 @@
         inputs.nixvim.lib.evalNixvim
         {
           inherit system;
-          modules = [./modules];
+          modules = [self.nixvimModules.default];
           extraSpecialArgs = {
-            inherit inputs pkgs;
+            inherit inputs sources pkgs;
           };
         };
     in {
       default = base.config.build.package;
+
       langed =
         (base.extendModules {
           modules = [
             {
+              imports = [self.nixvimModules.langs.default];
               nv.langs.enableAll = true;
             }
           ];
         }).config.build.package;
+
       web =
         (base.extendModules {
           modules = [
             {
-              nv.langs.astro.enable = true;
+              imports = [self.nixvimModules.langs.web];
+              nv.langs.web.enable = true;
             }
           ];
         }).config.build.package;
@@ -106,7 +110,7 @@
     devShells = forEachSupportedSystem (
       {pkgs, ...}: {
         default = pkgs.mkShell {
-          packages = with pkgs; [alejandra ldx];
+          packages = [pkgs.alejandra pkgs.ldx];
           shellHook = ''
             ldx sync
             eval $(ldx env)
@@ -128,9 +132,10 @@
     );
 
     overlays.default = nixpkgs.lib.composeManyExtensions [
-      inputs.orgnomics.overlays.default
-      inputs.tw.overlays.default
-      inputs.yalms.overlays.default
+      ldx.overlays.default
+      orgnomics.overlays.default
+      tw.overlays.default
+      yalms.overlays.default
       (_: prev: (let
         outputs = mkOutputs prev;
       in {
@@ -144,6 +149,44 @@
       {pkgs, ...}: mkOutputs pkgs
     );
 
-    nixvimModules.default = ./modules;
+    nixvimModules = {
+      default = {
+        imports = [
+          ldx.nixvimModules.default
+          orgnomics.nixvimModules.default
+          tw.nixvimModules.default
+          yalms.nixvimModules.default
+          ./modules
+        ];
+      };
+
+      langs = {
+        default = ./modules/langs/default.nix;
+        astro = ./modules/langs/astro.nix;
+        cpp = ./modules/langs/cpp.nix;
+        css = ./modules/langs/css.nix;
+        docker = ./modules/langs/docker.nix;
+        dotnet = ./modules/langs/dotnet.nix;
+        javascript = ./modules/langs/javascript.nix;
+        make = ./modules/langs/make.nix;
+        mjml = ./modules/langs/mjml.nix;
+        python = ./modules/langs/python.nix;
+        rust = ./modules/langs/rust.nix;
+        sql = ./modules/langs/sql.nix;
+        svelte = ./modules/langs/svelte.nix;
+        web = ./modules/langs/web.nix;
+        xml = ./modules/langs/xml.nix;
+      };
+
+      xtras = {
+        default = ./modules/xtras/default.nix;
+        ci = ./modules/xtras/ci.nix;
+        ldx = ./modules/xtras/ldx.nix;
+        orgmode = ./modules/xtras/orgmode.nix;
+        tw = ./modules/xtras/tw.nix;
+        yalms = ./modules/xtras/yalms.nix;
+        yarn-berry = ./modules/xtras/yarn-berry.nix;
+      };
+    };
   };
 }

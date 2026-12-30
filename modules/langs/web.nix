@@ -7,6 +7,7 @@
   inherit (import ./lib.nix {inherit config lib;}) web-formatters;
 in {
   imports = [
+    ./astro.nix
     ./javascript.nix
     ./sql.nix
     ./xml.nix
@@ -22,6 +23,7 @@ in {
   config = lib.mkIf config.nv.langs.web.enable {
     nv = {
       langs = {
+        astro.enable = true;
         css.enable = true;
         javascript.enable = true;
         sql.enable = true;
