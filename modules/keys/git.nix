@@ -19,16 +19,17 @@
   }
   {
     mode = "n";
-    key = "<leader>gd";
+    key = "<leader>gD";
     action = "<cmd>lua Snacks.picker.git_diff()<CR>";
     options.desc = "Git: Diff (Picker)";
   }
   {
     mode = "n";
-    key = "<leader>gD";
+    key = "<leader>gd";
     action.__raw = ''
       function()
          if vim.t.diffview_view_initialized then
+
            vim.cmd("DiffviewClose")
          else
            vim.cmd("DiffviewOpen")
