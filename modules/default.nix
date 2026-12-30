@@ -5,23 +5,30 @@
   ...
 }: let
   inherit (lib) mkOption types;
-  inherit (config.nv) root;
+  inherit (config.nv) project;
 in {
   options.nv = {
-    root = mkOption {
-      default = null;
+    project = mkOption {
       description = ''
-        Root directory for Nv (Nvim).
+        Enable project-oriented behavior.
 
-        This is where sessions, scratches, swap files, etc. will be stored.
-        Setting this option overrides the default root detection, which may
-        resolve to `.nvim/` in the current working directory based on root
-        markers, such as `.git`.
+        When enabled, Nv detects whether the current working directory belongs to
+        a development project (e.g. by the presence of a `.git/` directory) and
+        applies project-oriented behavior.
+
+        This is the original behavior and one of the motivations behind Nv.
+
+        Set to `false` to opt out of project detection and use a more vanilla Vim
+        experience.
+
+        This does not disable project-specific configurations defined in your
+        config. It only disables Nv's automatic project detection and the use of
+        a project-local `.nvim/` directory for storing sessions, scratches, swaps,
+        orgfiles, and other project-specific state.
       '';
-      type = types.nullOr (types.either types.str types.rawLua);
-      example = lib.literalExpression ''
-        nv.root.__raw = "os.getenv('HOME')";
-      '';
+      default = true;
+      example = lib.mkLiteralExpression "false";
+      type = types.bool;
     };
 
     web-toolchain = mkOption {
@@ -42,25 +49,13 @@ in {
   ];
 
   config = {
+    _module.args = {
+      inherit project;
+    };
+
     nixpkgs.source = pkgs.path;
-    extraConfigLuaPre = ''
-      ${
-        if root != null
-        then
-          (
-            if builtins.isAttrs root
-            then ''
-              NP_ROOT = ${root.__raw};
-            ''
-            else ''
-              NP_ROOT = "${root}";
-            ''
-          )
-        else ""
-      }
-      ${builtins.readFile ./lua/root.lua}
-    '';
     globals.mapleader = " ";
+    extraConfigLuaPre = builtins.readFile ./lua/root.lua;
 
     clipboard = {
       register = "unnamedplus";

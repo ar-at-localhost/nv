@@ -1,4 +1,8 @@
 {
+  lib,
+  project,
+  ...
+}: {
   plugins.snacks.settings = {
     bufdelete.enabled = true;
     dim.enabled = true;
@@ -11,7 +15,7 @@
 
     scratch = {
       enabled = true;
-      root.__raw = "NP.dirs.scratchs";
+      root = lib.mkIf project (lib.mkDefault {__raw = "NP.dirs.scratchs";});
     };
 
     scope.enabled = true;

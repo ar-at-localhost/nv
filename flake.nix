@@ -85,6 +85,15 @@
           ];
         }).config.build.package;
 
+      vanilla =
+        (base.extendModules {
+          modules = [
+            {
+              nv.project = false;
+            }
+          ];
+        }).config.build.package;
+
       web =
         (base.extendModules {
           modules = [
