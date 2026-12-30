@@ -14,5 +14,14 @@
         cmd = mkDefault "Neogit";
       };
     };
+
+    settings = {
+      diff_viewer = "diffview";
+
+      integrations = {
+        diffview = true;
+        snacks = true;
+      };
+    };
   };
 }
