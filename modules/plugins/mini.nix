@@ -1,25 +1,40 @@
-_: {
-  plugins.mini.modules = {
-    ai = {};
-    comment = {
-      mappings = {
-        comment = "<leader>/";
-        comment_line = "<leader>/";
-        comment_visual = "<leader>/";
-        textobject = "<leader>/";
+{
+  lazy,
+  mkIf,
+  mkDefault,
+  ...
+}: {
+  plugins.mini = {
+    lazyLoad = mkIf lazy {
+      enable = true;
+
+      settings = {
+        event = mkDefault "DeferredUIEnter";
       };
     };
-    pairs = {};
-    surround = {
-      mappings = {
-        add = "gsa";
-        delete = "gsd";
-        find = "gsf";
-        find_left = "gsF";
-        highlight = "gsh";
-        replace = "gsr";
-        suffix_last = "l";
-        suffix_next = "n";
+
+    modules = {
+      ai = {};
+      comment = {
+        mappings = {
+          comment = "<leader>/";
+          comment_line = "<leader>/";
+          comment_visual = "<leader>/";
+          textobject = "<leader>/";
+        };
+      };
+      pairs = {};
+      surround = {
+        mappings = {
+          add = "gsa";
+          delete = "gsd";
+          find = "gsf";
+          find_left = "gsF";
+          highlight = "gsh";
+          replace = "gsr";
+          suffix_last = "l";
+          suffix_next = "n";
+        };
       };
     };
   };

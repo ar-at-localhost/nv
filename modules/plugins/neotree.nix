@@ -1,6 +1,19 @@
 {
+  lazy,
+  mkIf,
+  mkDefault,
+  ...
+}: {
   plugins.neo-tree = {
     enable = true;
+
+    lazyLoad = mkIf lazy {
+      enable = true;
+
+      settings = {
+        cmd = mkDefault ["Neotree"];
+      };
+    };
 
     luaConfig.pre = ''
       local function __np_snacks_on_move(data)

@@ -1,4 +1,9 @@
-_: let
+{
+  lazy,
+  mkIf,
+  mkDefault,
+  ...
+}: let
   proselint-config = {
     enable = true;
     package = null;
@@ -9,6 +14,15 @@ _: let
 in {
   plugins.none-ls = {
     enableLspFormat = false;
+
+    lazyLoad = mkIf lazy {
+      enable = true;
+
+      settings = {
+        event = mkDefault ["BufReadPre" "BufNewFile"];
+      };
+    };
+
     sources = {
       code_actions = {
         statix.enable = true;

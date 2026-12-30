@@ -1,5 +1,18 @@
-_: {
+{
+  lazy,
+  mkIf,
+  mkDefault,
+  ...
+}: {
   plugins.noice = {
+    lazyLoad = mkIf lazy {
+      enable = true;
+
+      settings = {
+        event = mkDefault "DeferredUIEnter";
+      };
+    };
+
     settings = {
       presets = {
         bottom_search = false;

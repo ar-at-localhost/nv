@@ -1,21 +1,31 @@
-{pkgs, ...}: {
+{
+  lazy,
+  pkgs,
+  ...
+}: {
   imports = [
     ./auto-session.nix
     ./blink-cmp.nix
     ./bufferline.nix
     ./colorizer.nix
     ./conform.nix
+    ./diffview.nix
     ./edgy.nix
+    ./emmet.nix
     ./fzf-lua.nix
+    ./gitsigns.nix
+    ./grug-far.nix
     ./lualine.nix
     ./luasnip.nix
     ./mini.nix
     ./navic.nix
+    ./neogit.nix
     ./neotree.nix
     ./noice.nix
     ./none-ls.nix
     ./snacks.nix
     ./trouble.nix
+    ./ts-autotag.nix
     ./which-key.nix
   ];
 
@@ -25,32 +35,24 @@
     bufferline.enable = true;
     colorizer.enable = true;
     conform-nvim.enable = true;
-    dap.enable = true;
-    dap-ui.enable = true;
-    dap-view.enable = true;
-    dap-virtual-text.enable = true;
-    diffview.enable = true;
     edgy.enable = true;
-    emmet.enable = true;
     fzf-lua.enable = false;
     friendly-snippets.enable = true;
-    gitsigns.enable = true;
     grug-far.enable = true;
     lsp.enable = true;
     lsp-status.enable = true;
+    lz-n.enable = lazy;
     lualine.enable = true;
     luasnip.enable = true;
     markview.enable = true;
     mini.enable = true;
     navic.enable = true;
-    neogit.enable = true;
     neo-tree.enable = true;
     noice.enable = true;
     none-ls.enable = true;
     nui.enable = true;
     snacks.enable = true;
     todo-comments.enable = true;
-    ts-autotag.enable = true;
     ts-comments.enable = true;
     treesitter.enable = true;
     trouble.enable = true;

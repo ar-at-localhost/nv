@@ -4,10 +4,12 @@
   lib,
   ...
 }: let
-  inherit (lib) mkOption types;
-  inherit (config.nv) project;
+  inherit (lib) mkLiteralExpression mkOption types;
+  inherit (config.nv) lazy project;
 in {
   options.nv = {
+    lazy = lib.mkEnableOption "Lazy loading";
+
     project = mkOption {
       description = ''
         Enable project-oriented behavior.
@@ -27,7 +29,7 @@ in {
         orgfiles, and other project-specific state.
       '';
       default = true;
-      example = lib.mkLiteralExpression "false";
+      example = mkLiteralExpression "false";
       type = types.bool;
     };
 
@@ -50,7 +52,8 @@ in {
 
   config = {
     _module.args = {
-      inherit project;
+      inherit lazy project;
+      inherit (lib) mkIf mkDefault;
     };
 
     nixpkgs.source = pkgs.path;

@@ -85,6 +85,18 @@
           ];
         }).config.build.package;
 
+      lazy =
+        (base.extendModules {
+          modules = [
+            {
+              nv = {
+                lazy = true;
+                project = false;
+              };
+            }
+          ];
+        }).config.build.package;
+
       vanilla =
         (base.extendModules {
           modules = [
@@ -118,13 +130,27 @@
 
     devShells = forEachSupportedSystem (
       {pkgs, ...}: {
-        default = pkgs.mkShell {
-          packages = [pkgs.alejandra pkgs.ldx];
+        default = pkgs.mkShell (let
+          profile = pkgs.writeShellScriptBin "nvp" ''
+            set -e
+            rm -f startup.log startup-lazy.log
+
+            run() {
+              ${pkgs.nix}/bin/nix run ".#$1" -- +qa            # warm-up
+              ${pkgs.nix}/bin/nix run ".#$1" -- --startuptime "$2" +qa
+              echo "$1: $(grep 'NVIM STARTED' "$2" | tail -n1)"
+            }
+
+            run default startup.log
+            run lazy startup-lazy.log
+          '';
+        in {
+          packages = [pkgs.alejandra pkgs.ldx] ++ [profile];
           shellHook = ''
             ldx sync
             eval $(ldx env)
           '';
-        };
+        });
       }
     );
 
