@@ -1,7 +1,22 @@
-{config, ...}: let
+{
+  config,
+  lazy,
+  mkIf,
+  mkDefault,
+  ...
+}: let
   inherit ((import ../langs/lib.nix) {inherit config;}) web-formatters;
 in {
   plugins.conform-nvim = {
+    lazyLoad = mkIf lazy {
+      enable = true;
+
+      settings = {
+        event = mkDefault "BufWritePre";
+        cmd = mkDefault "ConformInfo";
+      };
+    };
+
     settings = {
       formatters_by_ft = {
         bash = ["shfmt"];

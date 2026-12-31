@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  project,
   ...
 }: {
   imports = [
@@ -85,10 +86,18 @@
       local config = require("orgmode.config") or {}
       local org = NP.dirs.org
 
-      if org then
-      	config.org_agenda_files = org .. "/**/*.org"
-      	config.org_default_notes_file = org .. "/notes.org"
-      end
+      ${
+        if project
+        then
+          #lua
+          ''
+            if org then
+              config.org_agenda_files = org .. "/**/*.org"
+              config.org_default_notes_file = org .. "/notes.org"
+            end
+          ''
+        else ""
+      }
 
       require("orgmode").setup(config)
       orgmode:init()

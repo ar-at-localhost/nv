@@ -1,6 +1,19 @@
 {
+  lazy,
+  mkIf,
+  mkDefault,
+  ...
+}: {
   plugins.which-key = {
     enable = true;
+
+    lazyLoad = mkIf lazy {
+      enable = true;
+
+      settings = {
+        event = mkDefault "DeferredUIEnter";
+      };
+    };
 
     settings = {
       preset = "helix";

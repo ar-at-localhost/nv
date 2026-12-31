@@ -113,6 +113,11 @@ from the flake for convenience.
 Langed comes with all supported languages enabled out of the box. Use it by adding `nvl` instead of
 `nv` to your package set.
 
+#### Vanilla
+
+Same as the default configuration, but with automatic project detection and project-oriented behavior
+disabled.
+
 #### Web
 
 Similar to Langed, Web comes with essential web development languages enabled out of the box. Use it

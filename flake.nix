@@ -85,6 +85,27 @@
           ];
         }).config.build.package;
 
+      lazy =
+        (base.extendModules {
+          modules = [
+            {
+              nv = {
+                lazy = true;
+                project = false;
+              };
+            }
+          ];
+        }).config.build.package;
+
+      vanilla =
+        (base.extendModules {
+          modules = [
+            {
+              nv.project = false;
+            }
+          ];
+        }).config.build.package;
+
       web =
         (base.extendModules {
           modules = [
@@ -97,8 +118,12 @@
     };
   in {
     apps = forEachSupportedSystem (
-      {pkgs, ...}: let
-        outputs = mkOutputs pkgs;
+      {
+        pkgs,
+        system,
+        ...
+      }: let
+        outputs = mkOutputs {inherit pkgs system;};
       in
         builtins.mapAttrs (_k: v: {
           type = "app";
@@ -109,13 +134,27 @@
 
     devShells = forEachSupportedSystem (
       {pkgs, ...}: {
-        default = pkgs.mkShell {
-          packages = [pkgs.alejandra pkgs.ldx];
+        default = pkgs.mkShell (let
+          profile = pkgs.writeShellScriptBin "nvp" ''
+            set -e
+            rm -f startup.log startup-lazy.log
+
+            run() {
+              ${pkgs.nix}/bin/nix run ".#$1" -- +qa            # warm-up
+              ${pkgs.nix}/bin/nix run ".#$1" -- --startuptime "$2" +qa
+              echo "$1: $(grep 'NVIM STARTED' "$2" | tail -n1)"
+            }
+
+            run default startup.log
+            run lazy startup-lazy.log
+          '';
+        in {
+          packages = [pkgs.alejandra pkgs.ldx] ++ [profile];
           shellHook = ''
             ldx sync
             eval $(ldx env)
           '';
-        };
+        });
       }
     );
 
@@ -124,8 +163,12 @@
     );
 
     packages = forEachSupportedSystem (
-      {pkgs, ...}:
-        (mkOutputs pkgs)
+      {
+        pkgs,
+        system,
+        ...
+      }:
+        (mkOutputs {inherit pkgs system;})
         // {
           yalms = pkgs.vimPlugins.yalms;
         }
@@ -137,7 +180,10 @@
       tw.overlays.default
       yalms.overlays.default
       (_: prev: (let
-        outputs = mkOutputs prev;
+        outputs = mkOutputs {
+          pkgs = prev;
+          system = prev.stdenv.hostPlatform.system;
+        };
       in {
         nv = outputs.default;
         nvl = outputs.langed;
@@ -146,7 +192,12 @@
     ];
 
     checks = forEachSupportedSystem (
-      {pkgs, ...}: mkOutputs pkgs
+      {
+        pkgs,
+        system,
+        ...
+      }:
+        mkOutputs {inherit pkgs system;}
     );
 
     nixvimModules = {

@@ -6,7 +6,6 @@ _: {
         blink_cmp = true;
         blink_indent = true;
         diffview = true;
-        fzf = true;
         gitsigns = true;
         grug_far = true;
         markview = true;
