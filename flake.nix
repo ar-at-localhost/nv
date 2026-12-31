@@ -118,8 +118,12 @@
     };
   in {
     apps = forEachSupportedSystem (
-      {pkgs, ...}: let
-        outputs = mkOutputs pkgs;
+      {
+        pkgs,
+        system,
+        ...
+      }: let
+        outputs = mkOutputs {inherit pkgs system;};
       in
         builtins.mapAttrs (_k: v: {
           type = "app";
@@ -159,8 +163,12 @@
     );
 
     packages = forEachSupportedSystem (
-      {pkgs, ...}:
-        (mkOutputs pkgs)
+      {
+        pkgs,
+        system,
+        ...
+      }:
+        (mkOutputs {inherit pkgs system;})
         // {
           yalms = pkgs.vimPlugins.yalms;
         }
@@ -172,7 +180,10 @@
       tw.overlays.default
       yalms.overlays.default
       (_: prev: (let
-        outputs = mkOutputs prev;
+        outputs = mkOutputs {
+          pkgs = prev;
+          system = prev.stdenv.hostPlatform.system;
+        };
       in {
         nv = outputs.default;
         nvl = outputs.langed;
@@ -181,7 +192,12 @@
     ];
 
     checks = forEachSupportedSystem (
-      {pkgs, ...}: mkOutputs pkgs
+      {
+        pkgs,
+        system,
+        ...
+      }:
+        mkOutputs {inherit pkgs system;}
     );
 
     nixvimModules = {
