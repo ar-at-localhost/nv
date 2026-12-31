@@ -68,7 +68,6 @@
 
       extensions = [
         "neo-tree"
-        "fzf"
       ];
     };
   };

@@ -12,7 +12,6 @@
     ./diffview.nix
     ./edgy.nix
     ./emmet.nix
-    ./fzf-lua.nix
     ./gitsigns.nix
     ./grug-far.nix
     ./lualine.nix
@@ -36,7 +35,6 @@
     colorizer.enable = true;
     conform-nvim.enable = true;
     edgy.enable = true;
-    fzf-lua.enable = false;
     friendly-snippets.enable = true;
     grug-far.enable = true;
     lsp.enable = true;
